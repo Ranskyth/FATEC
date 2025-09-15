@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>aaaa</title>
+</head>
+<body>
+
+<script>
+	let n1, n2, res
+
+	n1 = window.prompt("informe um numero")
+	n2 = window.prompt("informe outro numero")
+
+	res = parseInt(n1) + parseInt(n2)
+
+	document.write("resultado de " + n1 + " + "+ n2 + " é "+ res)
+
+	document.write(`</br>resultado: ${res}`)
+
+	if(res > 10){
+		document.write("</br></br>resultado maior que 10")
+	}else{
+		document.write("</br></br>resultado menor que 10")
+	}
+
+	switch(res){
+		case 10:
+		document.write("</br></br> Resultado é 10")
+		break;
+
+		case 12:
+		document.write("</br></br> Resultado é 12")
+		break;
+
+		default:
+		document.write("</br></br> Resultado Diferente de 10 e 12")
+		break;
+	}
+</script>
+</body>
+</html> 
