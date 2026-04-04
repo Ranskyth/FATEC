@@ -1,0 +1,10 @@
+
+#ifndef EXERCICIOSDECPP_T03P1_H
+#define EXERCICIOSDECPP_T03P1_H
+
+
+class T03P1 {
+};
+
+
+#endif 

@@ -1,0 +1,9 @@
+#ifndef EXERCICIOSDECPP_T04P1_H
+#define EXERCICIOSDECPP_T04P1_H
+
+
+class T04P1 {
+};
+
+
+#endif
