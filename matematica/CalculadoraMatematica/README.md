@@ -58,7 +58,7 @@ Execute o instalador e siga os passos padrão (clique "Next" até terminar).
 Após instalar o Git, abra o **Terminal** (Windows: `cmd` ou `PowerShell`, macOS/Linux: `Terminal`) e execute:
 
 ```bash
-git clone https://github.com/Alex12Rodrigues/Site-para-contar-Juros-Equa-es-e-Inequa-es
+git clone https://github.com/Ranskyth/FATEC
 cd FATEC/matematica/CalculadoraMatematica
 ```
 
