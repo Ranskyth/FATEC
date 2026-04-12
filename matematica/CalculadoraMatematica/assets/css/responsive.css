@@ -1,0 +1,432 @@
+@media (max-width: 1024px) {
+    .header-content {
+        padding: 0 1.5rem;
+    }
+
+    .container {
+        padding: 1.5rem;
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+
+    .dashboard-hero {
+        padding: 2rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem 0;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0 1rem;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+        order: 1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        order: 3;
+    }
+
+    .nav-link {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.8rem;
+        flex: 0 1 auto;
+        min-width: 65px;
+        text-align: center;
+    }
+
+    .nav-link[href*="documentacao"],
+    .nav-link[title*="Como Usar"] {
+        padding: 0.45rem 0.7rem;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 0.5rem;
+        order: 2;
+    }
+
+    .color-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+        padding: 0.45rem 0.5rem;
+        font-size: 1rem;
+    }
+
+    .color-btn {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    .container {
+        padding: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    .content {
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+
+    .section {
+        margin-bottom: 1.5rem;
+    }
+
+    .section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .tabs {
+        gap: 0;
+        margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+        flex: 1;
+        min-width: 60px;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group label {
+        font-size: 0.875rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 0.65rem;
+        font-size: 0.95rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .input-group input,
+    .input-group select {
+        width: 100%;
+        flex: none;
+    }
+
+    .btn-primary,
+    .btn-danger,
+    .btn-secondary {
+        padding: 0.65rem 1.2rem;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+
+    .resultado {
+        padding: 1rem;
+        margin-top: 1rem;
+        font-size: 0.95rem;
+    }
+
+    .resultado h3 {
+        font-size: 1.1rem;
+    }
+
+    .resultado p {
+        font-size: 0.875rem;
+    }
+
+    .historico-list {
+        max-height: 300px;
+    }
+
+    .historico-item {
+        padding: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .historico-item strong {
+        font-size: 0.9rem;
+    }
+
+    .historico-item small {
+        font-size: 0.75rem;
+    }
+
+    .dashboard-hero {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border-radius: 0.75rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .about-card {
+        padding: 1rem;
+    }
+
+    .about-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .about-card h4 {
+        font-size: 1.1rem;
+    }
+
+    .about-card p {
+        font-size: 0.875rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.2rem;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .dashboard-about h3,
+    .dashboard-stats h3,
+    .dashboard-history h3 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .dashboard-history {
+        padding: 1rem;
+    }
+
+    .footer {
+        padding: 2rem 1rem;
+        margin-top: 2rem;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .footer-section h4 {
+        font-size: 0.95rem;
+    }
+
+    .footer-section p,
+    .footer-section a {
+        font-size: 0.8rem;
+    }
+
+    .footer-bottom {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 0.75rem 0;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0 0.5rem;
+    }
+
+    .logo {
+        font-size: 1rem;
+        font-weight: 700;
+        order: 1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav {
+        width: 100%;
+        gap: 0.3rem;
+        order: 3;
+        justify-content: center;
+    }
+
+    .nav-link {
+        padding: 0.35rem 0.45rem;
+        font-size: 0.7rem;
+        min-width: 50px;
+        flex: 0 1 auto;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 0.4rem;
+        order: 2;
+    }
+
+    .color-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+
+    .theme-toggle {
+        padding: 0.35rem 0.35rem;
+        font-size: 0.9rem;
+    }
+
+    .color-btn {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .container {
+        padding: 0.75rem;
+    }
+
+    .content {
+        padding: 0.75rem;
+    }
+
+    .section h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.65rem;
+        min-width: 45px;
+    }
+
+    .form-group label {
+        font-size: 0.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-primary,
+    .btn-danger,
+    .btn-secondary {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .formula {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .resultado {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .resultado h3 {
+        font-size: 1rem;
+    }
+
+    .dashboard-hero {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content h2 {
+        font-size: 1.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .about-icon {
+        font-size: 2rem;
+    }
+
+    .about-card h4 {
+        font-size: 1rem;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .footer {
+        padding: 1.5rem 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .footer-section h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .footer-section p,
+    .footer-section a {
+        font-size: 0.75rem;
+    }
+
+    .footer-divider {
+        margin: 1rem 0;
+    }
+
+    .footer-bottom {
+        font-size: 0.75rem;
+    }
+
+    .footer-bottom p {
+        margin: 0.15rem 0;
+    }
+}

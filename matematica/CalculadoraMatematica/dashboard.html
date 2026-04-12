@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculadora matemática educacional para juros, equações, inequações e conjuntos"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect fill=%22%233b82f6%22 width=%22192%22 height=%22192%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%22100%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>π</text></svg>"
+    />
+    <title>Dashboard - Calculadora Matemática</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">Calculadora Matemática</h1>
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link active">Dashboard</a>
+          <a href="juros.html" class="nav-link">Juros</a>
+          <a href="equacoes.html" class="nav-link">Equações</a>
+          <a href="inequacoes.html" class="nav-link">Inequações</a>
+          <a href="conjuntos.html" class="nav-link">Conjuntos</a>
+          <a href="documentacao.html" class="nav-link" title="Documentação"
+            >Como Usar</a
+          >
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+            🌙
+          </button>
+          <div class="color-menu" id="colorMenu">
+            <button class="color-btn" data-theme="blue" title="Azul"></button>
+            <button class="color-btn" data-theme="purple" title="Roxo"></button>
+            <button
+              class="color-btn"
+              data-theme="red"
+              title="Vermelho"
+            ></button>
+            <button class="color-btn" data-theme="green" title="Verde"></button>
+            <button
+              class="color-btn"
+              data-theme="orange"
+              title="Laranja"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="content">
+        <section class="dashboard-hero">
+          <div class="hero-content">
+            <h2>Bem-vindo à Calculadora Matemática</h2>
+            <p class="hero-subtitle">
+              Sua ferramenta completa para cálculos e resoluções matemáticas
+            </p>
+          </div>
+        </section>
+
+        <section class="dashboard-about">
+          <h3>Sobre o Sistema</h3>
+          <div class="about-grid">
+            <div class="about-card">
+              <div class="about-icon">💰</div>
+              <h4>Juros</h4>
+              <p>
+                Calcule juros simples e compostos com suporte a diferentes
+                períodos e unidades de tempo.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">📐</div>
+              <h4>Equações</h4>
+              <p>
+                Resolva equações de 1º e 2º grau de forma rápida e precisa com
+                análise completa.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">📊</div>
+              <h4>Inequações</h4>
+              <p>
+                Solucione inequações polinomiais com visualização de intervalos
+                solução.
+              </p>
+            </div>
+            <div class="about-card">
+              <div class="about-icon">⊆</div>
+              <h4>Conjuntos</h4>
+              <p>
+                Realize operações entre conjuntos como união, interseção e
+                diferença.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-stats">
+          <h3>Seu Progresso</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" id="total-calculos">0</div>
+              <div class="stat-label">Cálculos Realizados</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="ultima-categoria">—</div>
+              <div class="stat-info" id="ultima-hora">
+                Ao abrir a calculadora
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-history">
+          <h3>Últimos Cálculos</h3>
+          <div id="dashboard-historico" class="historico-list"></div>
+          <button class="btn-secondary" onclick="irParaHistoricoCompleto()">
+            Ver Histórico Completo
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Calculadora Matemática. Todos os direitos reservados.</p>
+      <p>Desenvolvido para fins educacionais • FATEC</p>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
+</html>

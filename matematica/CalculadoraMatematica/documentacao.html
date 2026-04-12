@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculadora matemática educacional para juros, equações, inequações e conjuntos"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect fill=%22%233b82f6%22 width=%22192%22 height=%22192%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%22100%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>π</text></svg>"
+    />
+    <title>Documentação - Calculadora Matemática</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .doc-container {
+        max-width: 900px;
+      }
+
+      .doc-nav {
+        background: var(--bg);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .doc-nav h3 {
+        margin-bottom: 1rem;
+        color: var(--text);
+      }
+
+      .doc-nav ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .doc-nav a {
+        color: var(--primary);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.375rem;
+        transition: all 0.3s ease;
+      }
+
+      .doc-nav a:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .doc-section {
+        background: var(--bg);
+        border-radius: 0.75rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .doc-section h2 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 0.75rem;
+      }
+
+      .doc-section h3 {
+        color: var(--text);
+        margin: 1.5rem 0 0.75rem 0;
+      }
+
+      .doc-section p,
+      .doc-section li {
+        color: var(--text-muted);
+        line-height: 1.8;
+        margin-bottom: 0.75rem;
+      }
+
+      .doc-section ul,
+      .doc-section ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .code-block {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.375rem;
+        padding: 1rem;
+        margin: 1rem 0;
+        font-family: "Courier New", monospace;
+        overflow-x: auto;
+      }
+
+      .example-box {
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.1) 0%,
+          rgba(16, 185, 129, 0.05) 100%
+        );
+        border-left: 4px solid var(--success);
+        padding: 1rem;
+        margin: 1rem 0;
+        border-radius: 0.375rem;
+      }
+
+      .example-box strong {
+        color: var(--success);
+      }
+
+      .tip-box {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.1) 0%,
+          rgba(59, 130, 246, 0.05) 100%
+        );
+        border-left: 4px solid var(--primary);
+        padding: 1rem;
+        margin: 1rem 0;
+        border-radius: 0.375rem;
+      }
+
+      .tip-box strong {
+        color: var(--primary);
+      }
+
+      .formula {
+        background: var(--surface);
+        border-left: 4px solid var(--secondary);
+        padding: 1rem;
+        margin: 1rem 0;
+        border-radius: 0.375rem;
+        font-family: "Courier New", monospace;
+        color: var(--text);
+      }
+
+      @media (max-width: 768px) {
+        .doc-section {
+          padding: 1rem;
+        }
+
+        .doc-nav {
+          padding: 1rem;
+        }
+
+        .doc-nav ul {
+          flex-wrap: wrap;
+          flex-direction: row;
+        }
+
+        .doc-nav a {
+          padding: 0.5rem 0.75rem;
+          font-size: 0.875rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">Calculadora Matemática</h1>
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+          <a href="juros.html" class="nav-link">Juros</a>
+          <a href="equacoes.html" class="nav-link">Equações</a>
+          <a href="inequacoes.html" class="nav-link">Inequações</a>
+          <a href="conjuntos.html" class="nav-link">Conjuntos</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+            🌙
+          </button>
+          <div class="color-menu" id="colorMenu">
+            <button class="color-btn" data-theme="blue" title="Azul"></button>
+            <button class="color-btn" data-theme="purple" title="Roxo"></button>
+            <button
+              class="color-btn"
+              data-theme="red"
+              title="Vermelho"
+            ></button>
+            <button class="color-btn" data-theme="green" title="Verde"></button>
+            <button
+              class="color-btn"
+              data-theme="orange"
+              title="Laranja"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container doc-container">
+      <div class="content">
+        <h2 style="margin-bottom: 2rem; color: var(--primary)">
+          📚 Documentação Completa
+        </h2>
+
+        <div class="doc-nav">
+          <h3>Índice de Tópicos</h3>
+          <ul>
+            <li>
+              <a href="#inicio">🚀 Início Rápido</a>
+            </li>
+            <li>
+              <a href="#dashboard">🏠 Dashboard</a>
+            </li>
+            <li>
+              <a href="#juros">💰 Juros</a>
+            </li>
+            <li>
+              <a href="#equacoes">📐 Equações</a>
+            </li>
+            <li>
+              <a href="#inequacoes">📊 Inequações</a>
+            </li>
+            <li>
+              <a href="#conjuntos">⊆ Conjuntos</a>
+            </li>
+            <li>
+              <a href="#tema">🎨 Tema e Cores</a>
+            </li>
+            <li>
+              <a href="#faq">❓ FAQ</a>
+            </li>
+          </ul>
+        </div>
+
+        <section class="doc-section" id="inicio">
+          <h2>🚀 Início Rápido</h2>
+
+          <h3>Como Começar</h3>
+          <ol>
+            <li>Abra o arquivo <code>index.html</code> em seu navegador</li>
+            <li>Você será levado automaticamente ao Dashboard</li>
+            <li>Use o menu no topo para navegar entre as funcionalidades</li>
+            <li>Preencha os campos com seus valores</li>
+            <li>Clique em "Calcular" ou "Resolver"</li>
+          </ol>
+
+          <h3>Navegação Principal</h3>
+          <div class="code-block">
+            Dashboard → Juros → Equações → Inequações → Conjuntos
+          </div>
+
+          <div class="tip-box">
+            <strong>💡 Dica:</strong> Todos os seus cálculos são salvos
+            automaticamente no histórico de cada página!
+          </div>
+        </section>
+
+        <section class="doc-section" id="dashboard">
+          <h2>🏠 Dashboard</h2>
+
+          <p>Sua página inicial com visão geral do sistema.</p>
+
+          <h3>O que encontrar</h3>
+          <ul>
+            <li><strong>Hero Section:</strong> Apresentação da calculadora</li>
+            <li>
+              <strong>4 Cards:</strong> Descrição de cada módulo (Juros,
+              Equações, Inequações, Conjuntos)
+            </li>
+            <li>
+              <strong>Estatísticas:</strong> Total de cálculos e última operação
+            </li>
+            <li>
+              <strong>Últimos Cálculos:</strong> Os 5 cálculos mais recentes
+            </li>
+          </ul>
+
+          <h3>Funcionalidades</h3>
+          <ul>
+            <li>
+              Clique em "Ver Histórico Completo" para acessar todos os cálculos
+            </li>
+            <li>
+              As informações atualizam automaticamente quando você faz novos
+              cálculos
+            </li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="juros">
+          <h2>💰 Juros</h2>
+
+          <h3>Juros Simples</h3>
+          <p>Calcula juros sobre o capital inicial.</p>
+
+          <div class="formula">
+            <strong>Fórmula:</strong> J = C × i × t | M = C + J
+          </div>
+
+          <h4>Onde:</h4>
+          <ul>
+            <li><strong>C</strong> = Capital (valor inicial)</li>
+            <li><strong>i</strong> = Taxa de juros (em %)</li>
+            <li><strong>t</strong> = Tempo (períodos)</li>
+            <li><strong>J</strong> = Juros ganhos</li>
+            <li><strong>M</strong> = Montante (capital + juros)</li>
+          </ul>
+
+          <h4>Como Usar</h4>
+          <ol>
+            <li>Acesse a página "Juros"</li>
+            <li>Clique na aba "Juros Simples"</li>
+            <li>Preencha: Capital, Taxa e Tempo</li>
+            <li>Selecione a unidade (Mês, Ano ou Dia)</li>
+            <li>Clique em "Calcular"</li>
+          </ol>
+
+          <div class="example-box">
+            <strong>Exemplo:</strong>
+            <ul>
+              <li>Capital: R$ 1.000,00</li>
+              <li>Taxa: 5% ao mês</li>
+              <li>Tempo: 6 meses</li>
+              <li>
+                <strong>Resultado:</strong> Juros = R$ 300,00 | Montante = R$
+                1.300,00
+              </li>
+            </ul>
+          </div>
+
+          <h3>Juros Compostos</h3>
+          <p>
+            Calcula juros sobre o capital + juros anteriores (crescimento
+            exponencial).
+          </p>
+
+          <div class="formula">
+            <strong>Fórmula:</strong> M = C × (1 + i)^t | J = M - C
+          </div>
+
+          <h4>Quando usar?</h4>
+          <ul>
+            <li>Investimentos</li>
+            <li>Poupança</li>
+            <li>Empréstimos de longo prazo</li>
+          </ul>
+
+          <div class="tip-box">
+            <strong>⚠️ Importante:</strong> Juros compostos sempre resultam em
+            valores maiores que juros simples no mesmo período!
+          </div>
+        </section>
+
+        <section class="doc-section" id="equacoes">
+          <h2>📐 Equações</h2>
+
+          <h3>Equações de 1º Grau</h3>
+          <p>Resolve equações lineares.</p>
+
+          <div class="formula">
+            <strong>Forma:</strong> ax + b = 0 <br />
+            <strong>Solução:</strong> x = -b/a
+          </div>
+
+          <h4>Como Resolver</h4>
+          <ol>
+            <li>Acesse "Equações"</li>
+            <li>Clique em "1º Grau"</li>
+            <li>Preencha a e b</li>
+            <li>Clique em "Resolver"</li>
+          </ol>
+
+          <div class="example-box">
+            <strong>Exemplo:</strong> 2x - 10 = 0
+            <ul>
+              <li>a = 2, b = -10</li>
+              <li><strong>Solução:</strong> x = 5</li>
+            </ul>
+          </div>
+
+          <h3>Equações de 2º Grau</h3>
+          <p>Resolve equações quadráticas.</p>
+
+          <div class="formula">
+            <strong>Forma:</strong> ax² + bx + c = 0 <br />
+            <strong>Solução:</strong> x = (-b ± √Δ) / 2a <br />
+            <strong>Delta:</strong> Δ = b² - 4ac
+          </div>
+
+          <h4>Interpretação do Delta</h4>
+          <ul>
+            <li><strong>Δ > 0:</strong> 2 raízes diferentes</li>
+            <li><strong>Δ = 0:</strong> 1 raiz dupla</li>
+            <li><strong>Δ < 0:</strong> Nenhuma raiz real</li>
+          </ul>
+
+          <div class="example-box">
+            <strong>Exemplo:</strong> x² - 5x + 6 = 0
+            <ul>
+              <li>a = 1, b = -5, c = 6</li>
+              <li>Delta = 1</li>
+              <li><strong>Soluções:</strong> x₁ = 3, x₂ = 2</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="doc-section" id="inequacoes">
+          <h2>📊 Inequações</h2>
+
+          <h3>Inequações de 1º Grau</h3>
+          <p>Resolve desigualdades lineares.</p>
+
+          <div class="formula">
+            <strong>Forma:</strong> ax + b > 0 (ou <, ≥, ≤)
+          </div>
+
+          <h4>Notação de Intervalo</h4>
+          <ul>
+            <li><strong>(a, b):</strong> Aberto (não inclui extremos)</li>
+            <li><strong>[a, b]:</strong> Fechado (inclui extremos)</li>
+            <li><strong>(a, +∞):</strong> Infinito à direita</li>
+            <li><strong>(-∞, b):</strong> Infinito à esquerda</li>
+          </ul>
+
+          <div class="example-box">
+            <strong>Exemplo:</strong> 3x - 9 > 0
+            <ul>
+              <li><strong>Solução:</strong> x > 3</li>
+              <li><strong>Intervalo:</strong> (3, +∞)</li>
+            </ul>
+          </div>
+
+          <h3>Inequações de 2º Grau</h3>
+          <p>Resolve desigualdades quadráticas.</p>
+
+          <div class="formula">
+            <strong>Forma:</strong> ax² + bx + c > 0 (ou <, ≥, ≤)
+          </div>
+
+          <h4>Como Interpretar</h4>
+          <p>
+            Encontre as raízes e verifique em qual região a parábola é positiva
+            ou negativa.
+          </p>
+
+          <div class="example-box">
+            <strong>Exemplo:</strong> x² - 5x + 6 > 0
+            <ul>
+              <li>Raízes: x = 2 e x = 3</li>
+              <li><strong>Solução:</strong> x < 2 ou x > 3</li>
+              <li><strong>Intervalo:</strong> (-∞, 2) ∪ (3, +∞)</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="doc-section" id="conjuntos">
+          <h2>⊆ Conjuntos</h2>
+
+          <p>Realize operações básicas com conjuntos numéricos.</p>
+
+          <h3>Como Usar</h3>
+          <ol>
+            <li>Acesse "Conjuntos"</li>
+            <li>Digite números separados por vírgula para cada conjunto</li>
+            <li>Escolha a operação desejada</li>
+            <li>Clique em "Calcular"</li>
+          </ol>
+
+          <h3>Union - A ∪ B</h3>
+          <p>
+            <strong>De:</strong> Todos os elementos de A e B (sem repetição)
+          </p>
+          <div class="example-box">
+            A = {1, 2, 3, 4}<br />
+            B = {3, 4, 5, 6}<br />
+            A ∪ B = {1, 2, 3, 4, 5, 6}
+          </div>
+
+          <h3>Interseção - A ∩ B</h3>
+          <p><strong>De:</strong> Apenas elementos que estão em A E em B</p>
+          <div class="example-box">
+            A = {1, 2, 3, 4}<br />
+            B = {3, 4, 5, 6}<br />
+            A ∩ B = {3, 4}
+          </div>
+
+          <h3>Diferença - A - B</h3>
+          <p><strong>De:</strong> Elementos em A mas NÃO em B</p>
+          <div class="example-box">
+            A = {1, 2, 3, 4}<br />
+            B = {3, 4, 5, 6}<br />
+            A - B = {1, 2}
+          </div>
+
+          <h3>Complemento - A'</h3>
+          <p><strong>De:</strong> Elementos em B mas NÃO em A</p>
+          <div class="example-box">
+            A = {1, 2, 3, 4}<br />
+            B = {3, 4, 5, 6}<br />
+            A' = {5, 6}
+          </div>
+        </section>
+
+        <section class="doc-section" id="tema">
+          <h2>🎨 Tema e Cores</h2>
+
+          <h3>Alterar Color</h3>
+          <ol>
+            <li>Procure os botões circulares no topo direito</li>
+            <li>
+              Clique na cor desejada:
+              <ul>
+                <li>🔵 Azul (padrão)</li>
+                <li>🟣 Roxo</li>
+                <li>🔴 Vermelho</li>
+                <li>🟢 Verde</li>
+                <li>🟠 Laranja</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h3>Modo Escuro</h3>
+          <ol>
+            <li>Clique no botão com 🌙 (lua) no topo</li>
+            <li>A interface mudará para escuro</li>
+            <li>Clique novamente (☀️) para voltar ao claro</li>
+          </ol>
+
+          <div class="tip-box">
+            <strong>💾 Suas preferências:</strong> Cores e tema são salvos
+            automaticamente e carregam na próxima visita!
+          </div>
+        </section>
+
+        <section class="doc-section" id="faq">
+          <h2>❓ FAQ (Perguntas Frequentes)</h2>
+
+          <h3>Como os números são formatados?</h3>
+          <p>
+            Sempre com <strong>2 casas decimais</strong> e vírgula como
+            separador decimal (exemplo: 1.234,56)
+          </p>
+
+          <h3>Meu navegador não funciona bem?</h3>
+          <ul>
+            <li>Atualize a página (F5 ou Ctrl+R)</li>
+            <li>Limpe o cache do navegador</li>
+            <li>Tente outro navegador moderno</li>
+          </ul>
+
+          <h3>O histórico é salvo?</h3>
+          <p>
+            Sim! No <strong>localStorage</strong> do seu navegador. Se você
+            limpar os dados de navegação, o histórico será apagado.
+          </p>
+
+          <h3>Funciona offline?</h3>
+          <p>
+            <strong>Sim!</strong> Totalmente offline. Nenhuma conexão
+            necessária.
+          </p>
+
+          <h3>Qual navegador usar?</h3>
+          <ul>
+            <li>Chrome/Chromium 88+</li>
+            <li>Firefox 85+</li>
+            <li>Safari 14+</li>
+            <li>Edge 88+</li>
+          </ul>
+
+          <h3>Posso usar valores muito grandes?</h3>
+          <p>
+            Sim! Mas recomenda-se valores realistas para melhor compreensão.
+          </p>
+
+          <h3>E valores negativos?</h3>
+          <ul>
+            <li><strong>Juros:</strong> Não recomendado</li>
+            <li><strong>Equações/Inequações:</strong> Funcionam normalmente</li>
+            <li><strong>Conjuntos:</strong> Use números inteiros</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Calculadora Matemática. Todos os direitos reservados.</p>
+      <p>Desenvolvido para fins educacionais • FATEC</p>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
+  </body>
+</html>

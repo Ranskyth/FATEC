@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calculadora matemática educacional para juros, equações, inequações e conjuntos"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect fill=%22%233b82f6%22 width=%22192%22 height=%22192%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%22100%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>π</text></svg>"
+    />
+    <title>Juros - Calculadora Matemática</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">Calculadora Matemática</h1>
+        <nav class="nav">
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+          <a href="juros.html" class="nav-link active">Juros</a>
+          <a href="equacoes.html" class="nav-link">Equações</a>
+          <a href="inequacoes.html" class="nav-link">Inequações</a>
+          <a href="conjuntos.html" class="nav-link">Conjuntos</a>
+          <a href="documentacao.html" class="nav-link" title="Documentação"
+            >Como Usar</a
+          >
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+            🌙
+          </button>
+          <div class="color-menu" id="colorMenu">
+            <button class="color-btn" data-theme="blue" title="Azul"></button>
+            <button class="color-btn" data-theme="purple" title="Roxo"></button>
+            <button
+              class="color-btn"
+              data-theme="red"
+              title="Vermelho"
+            ></button>
+            <button class="color-btn" data-theme="green" title="Verde"></button>
+            <button
+              class="color-btn"
+              data-theme="orange"
+              title="Laranja"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="content">
+        <section class="section">
+          <h2>Juros Simples e Compostos</h2>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="toggleTab('simples')">
+              Juros Simples
+            </button>
+            <button class="tab-btn" onclick="toggleTab('compostos')">
+              Juros Compostos
+            </button>
+          </div>
+
+          <div id="simples" class="tab-content active">
+            <div class="form-group">
+              <label>Capital (R$)</label>
+              <input
+                type="number"
+                id="js-capital"
+                min="0"
+                step="0.01"
+                placeholder="1000"
+              />
+            </div>
+            <div class="form-group">
+              <label>Taxa de Juros (%)</label>
+              <input
+                type="number"
+                id="js-taxa"
+                min="0"
+                step="0.01"
+                placeholder="5"
+              />
+            </div>
+            <div class="form-group">
+              <label>Tempo</label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  id="js-tempo"
+                  min="0"
+                  step="1"
+                  placeholder="12"
+                />
+                <select id="js-unidade">
+                  <option value="mes">Mês</option>
+                  <option value="ano">Ano</option>
+                  <option value="dia">Dia</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="calcularJurosSimples()">
+              Calcular
+            </button>
+            <div id="js-resultado" class="resultado"></div>
+          </div>
+
+          <div id="compostos" class="tab-content">
+            <div class="form-group">
+              <label>Capital (R$)</label>
+              <input
+                type="number"
+                id="jc-capital"
+                min="0"
+                step="0.01"
+                placeholder="1000"
+              />
+            </div>
+            <div class="form-group">
+              <label>Taxa de Juros (%)</label>
+              <input
+                type="number"
+                id="jc-taxa"
+                min="0"
+                step="0.01"
+                placeholder="5"
+              />
+            </div>
+            <div class="form-group">
+              <label>Tempo</label>
+              <div class="input-group">
+                <input
+                  type="number"
+                  id="jc-tempo"
+                  min="0"
+                  step="1"
+                  placeholder="12"
+                />
+                <select id="jc-unidade">
+                  <option value="mes">Mês</option>
+                  <option value="ano">Ano</option>
+                  <option value="dia">Dia</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="calcularJurosCompostos()">
+              Calcular
+            </button>
+            <div id="jc-resultado" class="resultado"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Calculadora Matemática. Todos os direitos reservados.</p>
+      <p>Desenvolvido para fins educacionais • FATEC</p>
+    </footer>
+
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/juros.js"></script>
+  </body>
+</html>
