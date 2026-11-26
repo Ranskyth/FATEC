@@ -1,0 +1,53 @@
+<!doctype html>
+<html
+  lang="pt"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}"
+>
+  <head>
+    <title>Cadastrar Departamento</title>
+  </head>
+  <body>
+    <section class="layout-content" layout:fragment="corpo">
+      <nav class="navbar navbar-expand-md bg-light">
+        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <i class="bi bi-caret-right-fill"></i>
+              <span th:text="${departamento.id} ? 'Editar Departamento' : 'Cadastrar Departamento'">Cadastrar Departamento</span>
+            </li>
+          </ul>
+        </div>
+        <a class="btn btn-primary btn-md ms-auto" href="/departamentos/listar" role="button">
+          <span class="bi bi-table" title="Listar" aria-hidden="true"></span>
+          <span>Listar Departamentos</span>
+        </a>
+      </nav>
+
+      <div class="container" id="cadastro">
+        <form action="#" th:action="@{/departamentos/salvar}" method="POST">
+          <input type="hidden" name="id" th:value="${departamento.id}" />
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="nome">Departamento</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nome"
+                placeholder="Nome Departamento"
+                autofocus="autofocus"
+                name="nome"
+                th:value="${departamento.nome}"
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm mt-3">
+            Salvar
+          </button>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>

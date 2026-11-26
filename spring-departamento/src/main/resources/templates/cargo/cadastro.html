@@ -1,0 +1,65 @@
+<!doctype html>
+<html
+  lang="pt"
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{layout}"
+>
+  <head>
+    <title>Cadastrar Cargo</title>
+  </head>
+  <body>
+    <section class="layout-content" layout:fragment="corpo">
+      <nav class="navbar navbar-expand-md bg-light">
+        <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <i class="bi bi-caret-right-fill"></i>
+              <span th:text="${cargo.id} ? 'Editar Cargo' : 'Cadastrar Cargo'">Cadastrar Cargo</span>
+            </li>
+          </ul>
+        </div>
+        <a class="btn btn-primary btn-md" href="/cargos/listar" role="button">
+          <span class="bi bi-table" title="Cadastro" aria-hidden="true"></span>
+          <span>Listar Cargos</span>
+        </a>
+      </nav>
+
+      <div class="container" id="cadastro">
+        <form action="#" th:action="@{/cargos/salvar}" method="POST">
+          <input type="hidden" name="id" th:value="${cargo.id}" />
+          <div class="form-row">
+            <div class="form-group col-md-6">
+              <label for="nome">Nome do Cargo</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nome"
+                placeholder="Nome Cargo"
+                autofocus="autofocus"
+                name="nome"
+                th:value="${cargo.nome}"
+              />
+            </div>
+            <div class="form-group col-md-4">
+              <label for="departamento">Departamento</label>
+              <select id="departamento" class="form-control" name="departamento.id">
+                <option value="">Selecione</option>
+                <option
+                  th:each="dep : ${departamentos}"
+                  th:value="${dep.id}"
+                  th:text="${dep.nome}"
+                  th:selected="${cargo.departamento != null and cargo.departamento.id == dep.id}"
+                ></option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm mt-3">
+            Salvar
+          </button>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>
